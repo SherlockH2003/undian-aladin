@@ -94,10 +94,12 @@ jabatan_token = {
     'GM' : 8
 }
 
-df['Jabatan Numerik'] = df.Jabatan.map(jabatan_token)
-df[['Jabatan Numerik','Jabatan']]
+# Bersihkan spasi dan samakan huruf kapital sebelum mapping
+df['Jabatan_clean'] = df['Jabatan'].astype(str).str.strip().str.upper()
+df['Jabatan Numerik'] = df['Jabatan_clean'].map(jabatan_token).fillna(0)
 
-df[df['Jabatan Numerik'] > 7]
+# Hapus hanya yang levelnya SM (>= 7) ke atas
+df = df[df['Jabatan Numerik'] < 7]
 
 """Dengan demikian, Jabatan bisa diurut secara numerik berdasarkan bobot hierarkisnya."""
 
