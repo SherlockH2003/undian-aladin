@@ -56,14 +56,14 @@ Data karyawan diekstraksi dari Google Spreadsheet menuju google colab secara sed
 
 # Extract & Transform Data
 try:
-    spreadsheet = SPREADSHEET_RAHASIA
+    spreadsheet = st.secrets["SPREADSHEET_RAHASIA"]
     df = pd.read_csv(spreadsheet)
     df_backup = df.copy()
-except:
+except Exception:
     path = "list_undian.csv"
     df = pd.read_csv(path)
     df_backup = df.copy()
-
+    
 # Loading Data
 
 # Command terbawah yang akan ditampilkan
