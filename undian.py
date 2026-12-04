@@ -195,6 +195,10 @@ pemenang['Hadiah Kedua'] = H2W
 # -----------------
 # HADIAH KETIGA
 # -----------------
+
+# -----------------
+# HADIAH KETIGA
+# -----------------
 df_UnderKKM = df.copy()
 C3_candidates = df_UnderKKM[~df_UnderKKM.index.isin(H1W_all.index.union(H2W.index))]
 
@@ -208,8 +212,11 @@ for cabang, isi in C3_candidates.groupby('Branch'):
     else:
         sample_branch[cabang] = isi.sample(JUMLAH_SAMPLE)
 
-C3 = pd.concat(sample_branch.values())
-H3W = draw_winners(C3, kuota_pemenang['Hadiah Ketiga'])
+if sample_branch:
+    C3 = pd.concat(sample_branch.values())
+    H3W = draw_winners(C3, kuota_pemenang['Hadiah Ketiga'])
+else:
+    H3W = pd.DataFrame()
 pemenang['Hadiah Ketiga'] = H3W
 
 # -----------------
@@ -218,6 +225,10 @@ pemenang['Hadiah Ketiga'] = H3W
 C4_candidates = df[~df.index.isin(H1W_all.index.union(H2W.index).union(H3W.index))]
 H4W = draw_winners(C4_candidates, kuota_pemenang['Hadiah Keempat'])
 pemenang['Hadiah Keempat'] = H4W
+
+# -----------------
+# HADIAH CABANG
+# -----------------
 
 # -----------------
 # HADIAH CABANG
@@ -244,7 +255,10 @@ for cabang, isi in df_cabang.groupby('Branch'):
         HCW[cabang] = isi
     else:
         HCW[cabang] = draw_winners(isi, kuota)
-pemenang['Hadiah Cabang'] = pd.concat(HCW.values())
 
+if HCW:
+    pemenang['Hadiah Cabang'] = pd.concat(HCW.values())
+else:
+    pemenang['Hadiah Cabang'] = pd.DataFrame()
 
 
