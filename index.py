@@ -6,6 +6,7 @@ import time
 import random
 from undian import pemenang, df_backup
 
+st.set_page_config(layout="wide", page_title="Pengumuman Pemenang")
 def get_base64_image(image_path):
     try:
         with open(image_path, "rb") as img_file:
@@ -26,7 +27,6 @@ st.markdown(
 
 
 # --- Config ---
-st.set_page_config(layout="wide", page_title="Pengumuman Pemenang")
 st.markdown("<h1 style='text-align: center; color: white;'>Undian Pemenang</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;'>Pilih jenis hadiah di bawah ini dan klik tombol untuk memulai undian.</p>", unsafe_allow_html=True)
 st.markdown("<hr>", unsafe_allow_html=True)
