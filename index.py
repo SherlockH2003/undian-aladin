@@ -64,7 +64,7 @@ st.markdown(
 )   
 
 # --- Images ---
-amplop_image_b64 = get_base64_image("amplop.png")
+amplop_image_b64 = get_base64_image("amplop-dummy.png")
 surat_image_b64  = get_base64_image("letter.png")
 overlay_image_b64 = get_base64_image("overlay.png")  # <--- baru
 overlay_mulai_image_b64 = get_base64_image("overlay-mulai.png")  # <--- baru
