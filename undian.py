@@ -41,7 +41,7 @@ Ketentuan tambahan : <br>
 
 Berikut adalah package yang harus diimport. Streamlit bukan termasuk package bawaan dari Python di Colab sehingga harus diinstal terlebih dahulu
 """
-
+import streamlit as st
 import pandas as pd
 import numpy as np
 import random as rd
